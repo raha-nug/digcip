@@ -20,6 +20,8 @@ const CreateContentContentThemes = () => {
         quillText: '', // Inisialisasi quillText baru untuk setiap form
         surats: [],
         selectedSuratId: '',
+        referensiQuillText: '',
+        hadithTambahText: '',
         suratDetail: [],
         selectedAyatSuratId: '', // New property to store selected ayat surat id
     }]);
@@ -150,6 +152,8 @@ const CreateContentContentThemes = () => {
             selectedHadithDetail: [],
             hadithNotAvailable: false,
             quillText: '', // Inisialisasi quillText baru untuk setiap form
+            referensiQuillText: '',
+            hadithTambahText: '',
             surats: [],
             selectedSuratId: '',
             suratDetail: [],
@@ -170,173 +174,33 @@ const CreateContentContentThemes = () => {
             ayat_surat_id: form.selectedSuratId,
             ayat_hadith_id: form.selectedHadithId,
             subsub_theme_id: form.selectedSubSubThemeId,
-            hadith_tambah: form.quillText,
-            referensi: form.quillText,
+            hadith_tambah: form.hadithTambahText,
+            referensi: form.referensiQuillText,
             // Include selected ayat surat id in the submitted data
-                        // Include selected ayat surat id in the submitted data
-                        ayat_surat_id: form.selectedAyatSuratId,
-                    }));
-                    try {
-                        await storeContentTheme({ content_themes: formData });
-                        navigate('/contentthemes');
-                        toastr.success('Data berhasil dikirim!');
-                    } catch (error) {
-                        console.error('Gagal mengirim data:', error);
-                        toastr.error('Gagal mengirim data');
-                    }
-                };
-            
-                return (
-                    <div className="w-full h-screen overflow-x-hidden border-t">
-                        <main className="w-full p-6">
-                            <h1 className="w-full text-3xl text-black pb-6">Forms Content Theme</h1>
-                            <div className="flex flex-wrap">
-                                {[...Array(formCount)].map((_, index) => (
-                                    <div key={index} className="w-full lg:w-1/2 my-6 pr-0 lg:pr-2">
-                                        <div className="leading-loose">
-                                            <form key={index} className="p-10 bg-white rounded shadow-xl">
-                                                <div className="mt-4">
-                                                    <label className="block text-sm text-gray-600" htmlFor={`referensi${index}`}>Deskripsi</label>
-                                                    <ReactQuill
-                                                        className="w-full px-5 py-2 text-gray-700 bg-gray-200 rounded"
-                                                        modules={{
-                                                            toolbar: [
-                                                                [{ 'font': [] }],
-                                                                [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
-                                                                ['bold', 'italic', 'underline', 'strike', 'blockquote'],
-                                                                [{ 'color': [] }, { 'background': [] }],
-                                                                [{ 'script': 'sub' }, { 'script': 'super' }],
-                                                                [{ 'list': 'ordered' }, { 'list': 'bullet' }, { 'indent': '-1' }, { 'indent': '+1' }],
-                                                                [{ 'align': [] }],
-                                                                ['link', 'image', 'video'],
-                                                                ['clean']
-                                                            ]
-                                                        }}
-                                                        formats={[
-                                                            'header', 'font', 'size',
-                                                            'bold', 'italic', 'underline', 'strike', 'blockquote',
-                                                            'color', 'background',
-                                                            'script', 'list', 'bullet', 'indent',
-                                                            'align',
-                                                            'link', 'image', 'video'
-                                                        ]}
-                                                        value={formsData[index].quillText}
-                                                        onChange={(value) => {
-                                                            const updatedFormsData = [...formsData];
-                                                            updatedFormsData[index].quillText = value;
-                                                            setFormsData(updatedFormsData);
-                                                        }}
-                                                    />
-                                                </div>
-                                                <div className="mt-4">
-                                                    <label className="block text-sm text-gray-600" htmlFor={`themeId${index}`}>Pilih Theme</label>
-                                                    <select onChange={(event) => handleThemeChange(event, index)} id={`themeId${index}`} className="w-full px-5 py-1 text-gray-700 bg-gray-200 rounded">
-                                                        <option value="">Select Theme</option>
-                                                        {themes.map((theme, idx) => (
-                                                            <option key={idx} value={theme.id}>{theme.name}</option>
-                                                        ))}
-                                                    </select>
-                                                </div>
-                                                <div className="mt-4">
-                                                    <label className="block text-sm text-gray-600" htmlFor={`subThemeId${index}`}>Pilih Sub Theme</label>
-                                                    <select onChange={(event) => handleSubThemeChange(event, index)} id={`subThemeId${index}`} className="w-full px-5 py-1 text-gray-700 bg-gray-200 rounded">
-                                                        <option value="">Select Sub Theme</option>
-                                                        {formsData[index].subThemes.map((subtheme, idx) => (
-                                                            <option key={idx} value={subtheme.id}>{subtheme.name}</option>
-                                                        ))}
-                                                    </select>
-                                                </div>
-                                                <div className="mt-4">
-                                                    <label className="block text-sm text-gray-600" htmlFor={`subSubThemeId${index}`}>Pilih Sub Sub Theme</label>
-                                                    <select onChange={(event) => handleSubSubThemeChange(event, index)} id={`subSubThemeId${index}`} className="w-full px-5 py-1 text-gray-700 bg-gray-200 rounded">
-                                                        <option value="">Select Sub Sub Theme</option>
-                                                        {formsData[index].subSubThemes.map((subsubtheme, idx) => (
-                                                            <option key={idx} value={subsubtheme.id}>{subsubtheme.name}</option>
-                                                        ))}
-                                                    </select>
-                                                </div>
-                                                <div className="mt-4">
-                                                    <label className="block text-sm text-gray-600" htmlFor={`suratId${index}`}>Pilih Surat</label>
-                                                    <select onChange={(event) => handleSuratChange(event, index)} id={`suratId${index}`} className="w-full px-5 py-1 text-gray-700 bg-gray-200 rounded">
-                                                        <option value="">Select Surat</option>
-                                                        {surats.map((surat, idx) => (
-                                                            <option className='font-bold' key={idx} value={surat.id}>{surat.nama_latin}</option>
-                                                        ))}
-                                                    </select>
-                                                </div>
-                                                <div className="mt-4">
-                                                    <label className="block text-sm text-gray-600" htmlFor={`ayatSuratId${index}`}>Pilih Ayat Surat</label>
-                                                    <select onChange={(event) => handleAyatSuratChange(event, index)} id={`ayatSuratId${index}`} className="w-full px-5 py-1 text-gray-700 bg-gray-200 rounded">
-                                                        <option value="">Select Ayat Surat</option>
-                                                        {formsData[index].suratDetail.map((ayat, idx) => (
-                                                            <option className='text-2xl' key={idx} value={ayat.id}>{ayat.teks_arab}</option>
-                                                        ))}
-                                                    </select>
-                                                </div>
-                                                <div className="mt-4">
-                                                    <label className="block text-sm text-gray-600" htmlFor={`hadithId${index}`}>Pilih Hadith</label>
-                                                    <select onChange={(event) => handleHadithChange(event, index)} id={`hadithId${index}`} className="w-full px-5 py-1 text-gray-700 bg-gray-200 rounded">
-                                                        <option value="">Select Hadith</option>
-                                                        {hadiths.map((hadith, idx) => (
-                                                            <option key={idx} value={hadith.id}>{hadith.name_hadith}</option>
-                                                        ))}
-                                                    </select>
-                                                </div>
-                                                <div className="mt-4">
-                                                    <label className="block text-sm text-gray-600" htmlFor={`selectedHadithDetail${index}`}>Detail Hadis</label>
-                                                    <select onChange={(e) => {
-                                                        const updatedFormsData = [...formsData];
-                                                        if (e.target.value === "0") {
-                                                            updatedFormsData[index].hadithNotAvailable = true;
-                                                        } else {
-                                                            updatedFormsData[index].hadithNotAvailable = false;
-                                                        }
-                                                        setFormsData(updatedFormsData);
-                                                    }} id={`selectedHadithDetail${index}`} className="w-full px-5 py-1 text-gray-700 bg-gray-200 rounded">
-                                                        <option value="">Select Hadith Detail</option>
-                                                        {formsData[index].selectedHadithDetail.map((detail, idx) => (
-                                                            <option className='text-2xl' key={idx} value={detail.id}>{detail.arab}</option>
-                                                        ))}
-                                                        <option value="0">Hadith Tidak Ada</option>
-                                                    </select>
-                                                </div>
-                                                {formsData[index].hadithNotAvailable && (
-                                                    <div className="mt-4">
-                                                        <label className="block text-sm text-gray-600" htmlFor={`hadis${index}`}>Tambahan Hadis</label>
-                                                        <ReactQuill
-                                                            className="w-full px-5 py-1 text-gray-700 bg-gray-200 rounded"
-                                                            value={formsData[index].hadisQuillText}
-                                                            onChange={(value) => {
-                                                                const updatedFormsData = [...formsData];
-                                                                updatedFormsData[index].hadisQuillText = value;
-                                                                setFormsData(updatedFormsData);
-                                                            }}
-                                                            modules={{
-                                                                toolbar: [
-                                                                    [{ 'font': [] }],
-                                                                    [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
-                                                                    ['bold', 'italic', 'underline', 'strike', 'blockquote'],
-                                                                    [{ 'color': [] }, { 'background': [] }],
-                                                                    [{ 'script': 'sub' }, { 'script': 'super' }],
-                                                                    [{ 'list': 'ordered' }, { 'list': 'bullet' }, { 'indent': '-1' }, { 'indent': '+1' }],
-                                                                    [{ 'align': [] }],
-                                                                    ['link', 'image', 'video'],
-                                                                    ['clean']
-                                                                ]
-                                                            }}
-                                                            formats={[
-                                                                'header', 'font', 'size',
-                                                                'bold', 'italic', 'underline', 'strike', 'blockquote',
-                                                                'color', 'background',
-                                                                'script', 'list', 'bullet', 'indent',
-                                                                'align',
-                                                                'link', 'image', 'video'
-                                                            ]}
-                                                        />
-                                                    </div>
-                                                )}
-                                                <div className="mt-4">
-                                                <label className="block text-sm text-gray-600" htmlFor={`referensi${index}`}>Referensi</label>
+            // Include selected ayat surat id in the submitted data
+            ayat_surat_id: form.selectedAyatSuratId,
+        }));
+        try {
+            await storeContentTheme({ content_themes: formData });
+            navigate('/contentthemes');
+            toastr.success('Data berhasil dikirim!');
+        } catch (error) {
+            console.error('Gagal mengirim data:', error);
+            toastr.error('Gagal mengirim data');
+        }
+    };
+
+    return (
+        <div className="w-full h-screen overflow-x-hidden border-t">
+            <main className="w-full p-6">
+                <h1 className="w-full text-3xl text-black pb-6">Forms Content Theme</h1>
+                <div className="flex flex-wrap">
+                    {[...Array(formCount)].map((_, index) => (
+                        <div key={index} className="w-full lg:w-1/2 my-6 pr-0 lg:pr-2">
+                            <div className="leading-loose">
+                                <form key={index} className="p-10 bg-white rounded shadow-xl">
+                                    <div className="mt-4">
+                                        <label className="block text-sm text-gray-600" htmlFor={`referensi${index}`}>Deskripsi</label>
                                         <ReactQuill
                                             className="w-full px-5 py-2 text-gray-700 bg-gray-200 rounded"
                                             modules={{
@@ -364,6 +228,146 @@ const CreateContentContentThemes = () => {
                                             onChange={(value) => {
                                                 const updatedFormsData = [...formsData];
                                                 updatedFormsData[index].quillText = value;
+                                                setFormsData(updatedFormsData);
+                                            }}
+                                        />
+                                    </div>
+                                    <div className="mt-4">
+                                        <label className="block text-sm text-gray-600" htmlFor={`themeId${index}`}>Pilih Theme</label>
+                                        <select onChange={(event) => handleThemeChange(event, index)} id={`themeId${index}`} className="w-full px-5 py-1 text-gray-700 bg-gray-200 rounded">
+                                            <option value="">Select Theme</option>
+                                            {themes.map((theme, idx) => (
+                                                <option key={idx} value={theme.id}>{theme.name}</option>
+                                            ))}
+                                        </select>
+                                    </div>
+                                    <div className="mt-4">
+                                        <label className="block text-sm text-gray-600" htmlFor={`subThemeId${index}`}>Pilih Sub Theme</label>
+                                        <select onChange={(event) => handleSubThemeChange(event, index)} id={`subThemeId${index}`} className="w-full px-5 py-1 text-gray-700 bg-gray-200 rounded">
+                                            <option value="">Select Sub Theme</option>
+                                            {formsData[index].subThemes.map((subtheme, idx) => (
+                                                <option key={idx} value={subtheme.id}>{subtheme.name}</option>
+                                            ))}
+                                        </select>
+                                    </div>
+                                    <div className="mt-4">
+                                        <label className="block text-sm text-gray-600" htmlFor={`subSubThemeId${index}`}>Pilih Sub Sub Theme</label>
+                                        <select onChange={(event) => handleSubSubThemeChange(event, index)} id={`subSubThemeId${index}`} className="w-full px-5 py-1 text-gray-700 bg-gray-200 rounded">
+                                            <option value="">Select Sub Sub Theme</option>
+                                            {formsData[index].subSubThemes.map((subsubtheme, idx) => (
+                                                <option key={idx} value={subsubtheme.id}>{subsubtheme.name}</option>
+                                            ))}
+                                        </select>
+                                    </div>
+                                    <div className="mt-4">
+                                        <label className="block text-sm text-gray-600" htmlFor={`suratId${index}`}>Pilih Surat</label>
+                                        <select onChange={(event) => handleSuratChange(event, index)} id={`suratId${index}`} className="w-full px-5 py-1 text-gray-700 bg-gray-200 rounded">
+                                            <option value="">Select Surat</option>
+                                            {surats.map((surat, idx) => (
+                                                <option className='font-bold' key={idx} value={surat.id}>{surat.nama_latin}</option>
+                                            ))}
+                                        </select>
+                                    </div>
+                                    <div className="mt-4">
+                                        <label className="block text-sm text-gray-600" htmlFor={`ayatSuratId${index}`}>Pilih Ayat Surat</label>
+                                        <select onChange={(event) => handleAyatSuratChange(event, index)} id={`ayatSuratId${index}`} className="w-full px-5 py-1 text-gray-700 bg-gray-200 rounded">
+                                            <option value="">Select Ayat Surat</option>
+                                            {formsData[index].suratDetail.map((ayat, idx) => (
+                                                <option className='text-2xl' key={idx} value={ayat.id}>{ayat.teks_arab}</option>
+                                            ))}
+                                        </select>
+                                    </div>
+                                    <div className="mt-4">
+                                        <label className="block text-sm text-gray-600" htmlFor={`hadithId${index}`}>Pilih Hadith</label>
+                                        <select onChange={(event) => handleHadithChange(event, index)} id={`hadithId${index}`} className="w-full px-5 py-1 text-gray-700 bg-gray-200 rounded">
+                                            <option value="">Select Hadith</option>
+                                            {hadiths.map((hadith, idx) => (
+                                                <option key={idx} value={hadith.id}>{hadith.name_hadith}</option>
+                                            ))}
+                                        </select>
+                                    </div>
+                                    <div className="mt-4">
+                                        <label className="block text-sm text-gray-600" htmlFor={`selectedHadithDetail${index}`}>Detail Hadis</label>
+                                        <select onChange={(e) => {
+                                            const updatedFormsData = [...formsData];
+                                            if (e.target.value === "0") {
+                                                updatedFormsData[index].hadithNotAvailable = true;
+                                            } else {
+                                                updatedFormsData[index].hadithNotAvailable = false;
+                                            }
+                                            setFormsData(updatedFormsData);
+                                        }} id={`selectedHadithDetail${index}`} className="w-full px-5 py-1 text-gray-700 bg-gray-200 rounded">
+                                            <option value="">Select Hadith Detail</option>
+                                            {formsData[index].selectedHadithDetail.map((detail, idx) => (
+                                                <option className='text-2xl' key={idx} value={detail.id}>{detail.arab}</option>
+                                            ))}
+                                            <option value="0">Hadith Tidak Ada</option>
+                                        </select>
+                                    </div>
+                                    {formsData[index].hadithNotAvailable && (
+                                        <div className="mt-4">
+                                            <label className="block text-sm text-gray-600" htmlFor={`hadis${index}`}>Tambahan Hadis</label>
+                                            <ReactQuill
+                                                className="w-full px-5 py-1 text-gray-700 bg-gray-200 rounded"
+                                                value={formsData[index].hadithTambahText}
+                                                onChange={(value) => {
+                                                    const updatedFormsData = [...formsData];
+                                                    updatedFormsData[index].hadithTambahText = value;
+                                                    setFormsData(updatedFormsData);
+                                                }}
+                                                modules={{
+                                                    toolbar: [
+                                                        [{ 'font': [] }],
+                                                        [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
+                                                        ['bold', 'italic', 'underline', 'strike', 'blockquote'],
+                                                        [{ 'color': [] }, { 'background': [] }],
+                                                        [{ 'script': 'sub' }, { 'script': 'super' }],
+                                                        [{ 'list': 'ordered' }, { 'list': 'bullet' }, { 'indent': '-1' }, { 'indent': '+1' }],
+                                                        [{ 'align': [] }],
+                                                        ['link', 'image', 'video'],
+                                                        ['clean']
+                                                    ]
+                                                }}
+                                                formats={[
+                                                    'header', 'font', 'size',
+                                                    'bold', 'italic', 'underline', 'strike', 'blockquote',
+                                                    'color', 'background',
+                                                    'script', 'list', 'bullet', 'indent',
+                                                    'align',
+                                                    'link', 'image', 'video'
+                                                ]}
+                                            />
+                                        </div>
+                                    )}
+                                    <div className="mt-4">
+                                        <label className="block text-sm text-gray-600" htmlFor={`referensi${index}`}>Referensi</label>
+                                        <ReactQuill
+                                            className="w-full px-5 py-2 text-gray-700 bg-gray-200 rounded"
+                                            modules={{
+                                                toolbar: [
+                                                    [{ 'font': [] }],
+                                                    [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
+                                                    ['bold', 'italic', 'underline', 'strike', 'blockquote'],
+                                                    [{ 'color': [] }, { 'background': [] }],
+                                                    [{ 'script': 'sub' }, { 'script': 'super' }],
+                                                    [{ 'list': 'ordered' }, { 'list': 'bullet' }, { 'indent': '-1' }, { 'indent': '+1' }],
+                                                    [{ 'align': [] }],
+                                                    ['link', 'image', 'video'],
+                                                    ['clean']
+                                                ]
+                                            }}
+                                            formats={[
+                                                'header', 'font', 'size',
+                                                'bold', 'italic', 'underline', 'strike', 'blockquote',
+                                                'color', 'background',
+                                                'script', 'list', 'bullet', 'indent',
+                                                'align',
+                                                'link', 'image', 'video'
+                                            ]}
+                                            value={formsData[index].referensiQuillText}
+                                            onChange={(value) => {
+                                                const updatedFormsData = [...formsData];
+                                                updatedFormsData[index].referensiQuillText = value;
                                                 setFormsData(updatedFormsData);
                                             }}
                                         />
