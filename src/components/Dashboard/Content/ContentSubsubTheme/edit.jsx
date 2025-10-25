@@ -106,7 +106,7 @@ const EditContentSubsubTheme = () => {
                   <label className="block text-sm text-gray-600" htmlFor="sub_theme_id">Choose SubTheme</label>
                   <select name="sub_theme_id" id="sub_theme_id" className='w-full px-5 py-1 text-gray-700 bg-gray-200 rounded' value={subThemeData.sub_theme_id} onChange={handleChange}>
                     <option value="">Select a subtheme</option>
-                    {subThemes.filter(subTheme => subTheme.theme_id === subThemeData.theme_id).map(subTheme => (
+                    {subThemes.filter(subTheme => subTheme.theme_id == subThemeData.theme_id).map(subTheme => (
                       <option key={subTheme.id} value={subTheme.id}>{subTheme.name}</option>
                     ))}
                   </select>
